@@ -1,0 +1,30 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: #f4f6fa; color: #12284c; }
+a { color: #12284c; }
+.topo { background: #12284c; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
+.logo { color: #ffc700; font-weight: bold; text-decoration: none; font-size: 18px; }
+.btn-sair { background: transparent; color: #fff; border: 1px solid #fff; padding: 6px 14px; border-radius: 6px; cursor: pointer; }
+.container { max-width: 800px; margin: 20px auto; padding: 0 16px; }
+.login-box { max-width: 380px; margin: 60px auto; background: #fff; padding: 28px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.1); }
+.login-box h1 { margin-top: 0; font-size: 22px; }
+.sub { color: #667; font-size: 14px; margin: 4px 0; }
+label { display: block; margin: 12px 0 4px; font-weight: bold; font-size: 14px; }
+input, select { width: 100%; padding: 10px; border: 1px solid #ccd; border-radius: 6px; font-size: 15px; }
+.btn { display: inline-block; background: #ffc700; color: #12284c; border: none; padding: 10px 18px; border-radius: 6px; font-weight: bold; cursor: pointer; text-decoration: none; margin-top: 14px; }
+.btn-claro { display: inline-block; background: #e3e8f2; color: #12284c; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; text-decoration: none; font-size: 14px; }
+.btn-perigo { background: #d93a3a; color: #fff; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 14px; }
+.erro { color: #d93a3a; font-size: 14px; }
+.filtros { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 14px 0; }
+.filtros select, .filtros input { width: auto; }
+.filtros .btn { margin-top: 0; }
+.card { display: flex; justify-content: space-between; gap: 10px; background: #fff; padding: 14px 16px; border-radius: 10px; margin-bottom: 10px; text-decoration: none; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.card p { margin: 4px 0; }
+.sem-link { cursor: default; }
+.direita { text-align: right; display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+.tag { background: #ffe9a0; padding: 3px 10px; border-radius: 20px; font-size: 13px; }
+.tag.verde { background: #bfeccb; }
+.painel { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0; }
+.total { background: #12284c; color: #fff; border-radius: 10px; padding: 12px; text-align: center; }
+.total strong { display: block; font-size: 26px; color: #ffc700; }
+.total span { font-size: 13px; }
+.form { background: #fff; padding: 20px; border-radius: 10px; max-width: 480px; }
