@@ -1,4 +1,4 @@
-# 🚌 Rota Escolar Inteligente
+#  Rota Escolar Inteligente
 
 Sistema de gestão do transporte escolar. Disciplina de Programação para Internet – IFRN Campus Pau dos Ferros.
 Trilha: Eletricidade Instrumental e Programação para Internet.
