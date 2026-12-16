@@ -1,30 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Figtree:wght@400;600;700&display=swap');
 * { box-sizing: border-box; }
-body { margin: 0; font-family: Arial, sans-serif; background: #f4f6fa; color: #12284c; }
-a { color: #12284c; }
-.topo { background: #12284c; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
-.logo { color: #ffc700; font-weight: bold; text-decoration: none; font-size: 18px; }
-.btn-sair { background: transparent; color: #fff; border: 1px solid #fff; padding: 6px 14px; border-radius: 6px; cursor: pointer; }
-.container { max-width: 800px; margin: 20px auto; padding: 0 16px; }
-.login-box { max-width: 380px; margin: 60px auto; background: #fff; padding: 28px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.1); }
-.login-box h1 { margin-top: 0; font-size: 22px; }
-.sub { color: #667; font-size: 14px; margin: 4px 0; }
-label { display: block; margin: 12px 0 4px; font-weight: bold; font-size: 14px; }
-input, select { width: 100%; padding: 10px; border: 1px solid #ccd; border-radius: 6px; font-size: 15px; }
-.btn { display: inline-block; background: #ffc700; color: #12284c; border: none; padding: 10px 18px; border-radius: 6px; font-weight: bold; cursor: pointer; text-decoration: none; margin-top: 14px; }
-.btn-claro { display: inline-block; background: #e3e8f2; color: #12284c; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; text-decoration: none; font-size: 14px; }
-.btn-perigo { background: #d93a3a; color: #fff; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 14px; }
-.erro { color: #d93a3a; font-size: 14px; }
-.filtros { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 14px 0; }
-.filtros select, .filtros input { width: auto; }
-.filtros .btn { margin-top: 0; }
-.card { display: flex; justify-content: space-between; gap: 10px; background: #fff; padding: 14px 16px; border-radius: 10px; margin-bottom: 10px; text-decoration: none; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
-.card p { margin: 4px 0; }
-.sem-link { cursor: default; }
-.direita { text-align: right; display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
-.tag { background: #ffe9a0; padding: 3px 10px; border-radius: 20px; font-size: 13px; }
-.tag.verde { background: #bfeccb; }
-.painel { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0; }
-.total { background: #12284c; color: #fff; border-radius: 10px; padding: 12px; text-align: center; }
-.total strong { display: block; font-size: 26px; color: #ffc700; }
-.total span { font-size: 13px; }
-.form { background: #fff; padding: 20px; border-radius: 10px; max-width: 480px; }
+body { margin: 0; font-family: Figtree, system-ui, sans-serif; background: #f9f6ec; color: #111c30; }
+h1, h2, h3 { font-family: 'Bricolage Grotesque', Figtree, sans-serif; margin: 6px 0 16px; }
+a { color: #172544; }
+.container { max-width: 520px; margin: 0 auto; padding: 20px 18px 110px; }
+.caixa, .form, .login-box { display: block; width: 100%; background: #fffdf8; border: 1px solid #e6e0d0; border-radius: 26px; padding: 22px; margin: 0 0 14px; box-shadow: 0 8px 20px #1725440d; }
+.login-box { max-width: 480px; margin: 30px auto; }
+.hero { position: relative; overflow: hidden; background: #172544; color: #fff; border-radius: 28px; padding: 30px 24px 22px; margin-bottom: 16px; }
+.hero::before { content: ''; position: absolute; inset: 0 0 auto; height: 9px; background: repeating-linear-gradient(135deg, #ffc226 0 18px, #172544 18px 34px); }
+.hero h1 { font-size: 30px; }
+.destaque { color: #ffc226; font-weight: 700; margin: 0; }
+.bus { display: block; width: 150px; margin-left: auto; }
+label { display: block; font-weight: 700; margin: 12px 0; }
+input, select { display: block; width: 100%; margin-top: 6px; padding: 14px 18px; border: 1px solid #ddd6c4; border-radius: 30px; background: #fffdf8; font: inherit; }
+.btn { display: block; width: 100%; margin: 14px 0; padding: 16px; border: 0; border-radius: 40px; background: #ffc226; color: #111c30; font: 700 17px Figtree, sans-serif; text-align: center; text-decoration: none; cursor: pointer; }
+.btn-claro, .btn-perigo { padding: 10px 16px; border-radius: 30px; border: 2px solid #172544; background: none; color: #172544; font: 700 14px Figtree, sans-serif; text-decoration: none; cursor: pointer; }
+.btn-perigo { border-color: #d93636; color: #d93636; }
+.link { display: block; margin: auto; background: none; border: 0; text-decoration: underline; cursor: pointer; font: inherit; }
+.rapido { font: 700 17px Figtree, sans-serif; text-align: left; cursor: pointer; color: inherit; }
+.filtros { display: flex; gap: 12px; align-items: end; }
+.filtros > * { flex: 1; min-width: 0; }
+.filtros .btn { margin: 0; }
+.card { display: flex; flex-direction: column; gap: 6px; text-decoration: none; }
+.linha { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.hora { font-size: 32px; }
+.sub { color: #626b7c; margin: 4px 0; }
+.erro { color: #d93636; }
+.tag { background: #fbe6ad; border-radius: 20px; padding: 6px 12px; font-size: 13px; font-weight: 700; }
+.tag.verde { background: #d6eee0; color: #08794f; }
+.direita { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.mapa { padding: 12px; }
+.mapa svg { width: 100%; }
+.selo { font-weight: 700; font-size: 13px; }
+.centro { text-align: center; }
+.ok { width: 84px; height: 84px; margin: 0 auto 12px; border-radius: 50%; background: #d6eee0; color: #08794f; font-size: 42px; line-height: 84px; }
+.menu { position: fixed; inset: auto 0 0; display: flex; justify-content: center; gap: 40px; background: #fffdf8; border-top: 1px solid #e6e0d0; padding: 10px 10px calc(10px + env(safe-area-inset-bottom)); }
+.menu a, .menu button { display: flex; flex-direction: column; align-items: center; gap: 4px; background: none; border: 0; color: #626b7c; font: 600 13px Figtree, sans-serif; text-decoration: none; cursor: pointer; }
+.menu i { font-style: normal; font-size: 20px; padding: 2px 22px; border-radius: 20px; }
+.menu .active { color: #111c30; }
+.menu .active i { background: #ffc226; }

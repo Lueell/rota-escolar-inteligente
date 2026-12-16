@@ -1,64 +1,45 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import api from '../api.js'
+import { rotulo } from '../ui.jsx'
 
 export default function Viagens() {
-  const [viagens, setViagens] = useState([])
-  const [painel, setPainel] = useState(null)
+  const [viagens, setViagens] = useState(null)
+  const [eu, setEu] = useState(null)
   const [sentido, setSentido] = useState('')
   const [data, setData] = useState('')
 
-  // Busca de novo sempre que um filtro mudar
+  useEffect(() => { api.get('/me').then((r) => setEu(r.data)) }, [])
   useEffect(() => {
-    const params = {}
-    if (sentido) params.sentido = sentido
-    if (data) params.data = data
-    api.get('/viagens', { params }).then((r) => setViagens(r.data))
+    api.get('/viagens', { params: { sentido: sentido || undefined, data: data || undefined } })
+      .then((r) => setViagens(r.data))
   }, [sentido, data])
 
-  useEffect(() => {
-    api.get('/painel').then((r) => setPainel(r.data))
-  }, [])
-
   return (
-    <div>
-      <h2>Viagens</h2>
-
-      {painel && (
-        <div className="painel">
-          <div className="total"><strong>{painel.total_viagens}</strong><span>Viagens</span></div>
-          <div className="total"><strong>{painel.total_onibus}</strong><span>Ônibus</span></div>
-          <div className="total"><strong>{painel.total_confirmacoes}</strong><span>Confirmações</span></div>
-          <div className="total"><strong>{painel.total_embarques}</strong><span>Embarques</span></div>
-        </div>
-      )}
-
+    <>
+      {eu && <p className="sub"> {eu.nome}</p>}
+      <h1>Viagens</h1>
       <div className="filtros">
-        <select value={sentido} onChange={(e) => setSentido(e.target.value)}>
-          <option value="">Todos os sentidos</option>
-          <option value="Ida ao IFRN">Ida ao IFRN</option>
-          <option value="Volta para a cidade">Volta para a cidade</option>
-        </select>
-        <input type="date" value={data} onChange={(e) => setData(e.target.value)} />
-        <button className="btn-claro" onClick={() => { setSentido(''); setData('') }}>Limpar</button>
-        <Link to="/viagens/nova" className="btn">+ Nova viagem</Link>
+        <label>Data<input type="date" value={data} onChange={(e) => setData(e.target.value)} /></label>
+        <label>Sentido
+          <select value={sentido} onChange={(e) => setSentido(e.target.value)}>
+            <option value="">Todos</option>
+            <option>Ida ao IFRN</option>
+            <option>Volta para a cidade</option>
+          </select>
+        </label>
       </div>
-
-      {viagens.length === 0 && <p>Nenhuma viagem encontrada.</p>}
-
-      {viagens.map((v) => (
-        <Link to={`/viagens/${v.id}`} key={v.id} className="card">
-          <div>
-            <strong>{v.data} às {v.horario}</strong>
-            <p>{v.sentido}</p>
-            <p className="sub">Ônibus {v.onibus_placa}</p>
-          </div>
-          <div className="direita">
-            <span className="tag">{v.status}</span>
-            <p className="sub">{v.total_confirmados} confirmado(s)</p>
-          </div>
+      {eu?.perfil === 'responsavel' && <Link to="/viagens/nova" className="btn">Nova viagem</Link>}
+      {!viagens && <p>Carregando viagens...</p>}
+      {viagens?.length === 0 && <p>Nenhuma viagem nesse filtro.</p>}
+      {viagens?.map((v) => (
+        <Link to={`/viagens/${v.id}`} key={v.id} className="caixa card">
+          <div className="linha"><span className="sub">{rotulo(v.data)}</span><span className="tag">{v.status}</span></div>
+          <strong className="hora">{v.horario}</strong>
+          <strong>{v.sentido}</strong>
+          <span className="sub"> {v.onibus_placa} ·  {v.total_confirmados} confirmado(s)</span>
         </Link>
       ))}
-    </div>
+    </>
   )
 }

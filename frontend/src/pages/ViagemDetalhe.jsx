@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import api from '../api.js'
 
-const PONTOS = ['Pau dos Ferros - Centro', 'Alexandria', 'São Miguel', 'Encanto']
+import { PONTOS, Mapa, rotulo } from '../ui.jsx'
 
 export default function ViagemDetalhe() {
   const { id } = useParams()
@@ -57,20 +57,20 @@ export default function ViagemDetalhe() {
     <div>
       <Link to="/">← Voltar</Link>
       <h2>{viagem.sentido}</h2>
-      <div className="card sem-link">
-        <div>
-          <p><strong>Data:</strong> {viagem.data}</p>
-          <p><strong>Horário:</strong> {viagem.horario}</p>
-          <p><strong>Ônibus:</strong> {viagem.onibus_placa}</p>
-          <p><strong>Status:</strong> {viagem.status}</p>
-        </div>
-        <div className="direita">
+      <div className="hero">
+        <p className="destaque">{rotulo(viagem.data)} · {viagem.status}</p>
+        <h1>{viagem.horario}</h1>
+        <p>Ônibus {viagem.onibus_placa}</p>
+      </div>
+      <Mapa />
+      {eu?.perfil === 'responsavel' && (
+        <div className="linha">
           <Link to={`/viagens/${id}/editar`} className="btn-claro">Editar</Link>
           <button className="btn-perigo" onClick={excluirViagem}>Excluir</button>
         </div>
-      </div>
+      )}
 
-      {!jaConfirmou && (
+      {!jaConfirmou && viagem.status !== 'Concluída' && (
         <div className="filtros">
           <select value={ponto} onChange={(e) => setPonto(e.target.value)}>
             {PONTOS.map((p) => <option key={p}>{p}</option>)}
@@ -82,17 +82,19 @@ export default function ViagemDetalhe() {
       <h3>Passageiros ({viagem.confirmacoes.length})</h3>
       {viagem.confirmacoes.length === 0 && <p>Ninguém confirmou ainda.</p>}
       {viagem.confirmacoes.map((c) => (
-        <div className="card sem-link" key={c.id}>
+        <div className="caixa linha" key={c.id}>
           <div>
             <strong>{c.usuario_nome}</strong>
             <p className="sub">{c.ponto_embarque}</p>
           </div>
           <div className="direita">
             <span className={c.status === 'Embarcou' ? 'tag verde' : 'tag'}>{c.status}</span>
-            {c.status !== 'Embarcou' && (
+            {eu?.perfil === 'responsavel' && c.status !== 'Embarcou' && (
               <button className="btn-claro" onClick={() => registrarEmbarque(c)}>Registrar embarque</button>
             )}
-            <button className="btn-perigo" onClick={() => cancelar(c)}>Cancelar</button>
+            {(eu?.perfil === 'responsavel' || eu?.id === c.usuario_id) && viagem.status !== 'Concluída' && (
+              <button className="btn-perigo" onClick={() => cancelar(c)}>Cancelar</button>
+            )}
           </div>
         </div>
       ))}
