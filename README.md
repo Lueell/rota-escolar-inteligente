@@ -20,9 +20,9 @@ tudo: o aluno confirma a viagem e o responsável acompanha a lista de passageiro
 - Documentação da API: http://127.0.0.1:8000/docs
 
 ## Prints das telas
-![Tela de login](./prototipo/login.png)
+![Tela de login](prototipo/login.png)
 
-![Tela de listagem](./prototipo/lista.png)
+![Tela de listagem](prototipo/lista.png)
 
 ## Entidades (banco de dados)
 - **Onibus** (placa, motorista, capacidade)
