@@ -1,1 +1,1 @@
-Coloque aqui os prints das telas, o diagrama do banco (rota-escolar-inteligente.drawio) e os wireframes da Entrega 1.
+Prints das telas, o diagrama do banco (rota-escolar-inteligente.drawio) e os wireframes da Entrega 1.

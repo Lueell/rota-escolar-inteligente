@@ -16,7 +16,7 @@ tudo: o aluno confirma a viagem e o responsável acompanha a lista de passageiro
 
 ## Links do sistema online
 - Frontend (Vercel): https://rota-escolar-inteligente.vercel.app/
-- API (Render):(https://rota-escolar-inteligente.onrender.com)
+- API (Render): (https://dashboard.render.com/web/srv-dcgmi0mc6qcc73fdilj0)
 - Documentação da API: http://127.0.0.1:8000/docs
 
 ## Prints das telas
