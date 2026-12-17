@@ -15,12 +15,13 @@ dos passageiros, falta de controle de quem realmente embarcou e informações de
 tudo: o aluno confirma a viagem e o responsável acompanha a lista de passageiros e registra os embarques.
 
 ## Links do sistema online
-- Frontend (Vercel): COLOQUE_AQUI_O_LINK
-- API (Render): COLOQUE_AQUI_O_LINK
-- Documentação da API: COLOQUE_AQUI_O_LINK/docs
+- Frontend (Vercel): https://rota-escolar-inteligente.vercel.app/
+- API (Render):(https://rota-escolar-inteligente.onrender.com)
+- Documentação da API: http://127.0.0.1:8000/docs
 
 ## Prints das telas
-(coloque aqui os prints: login, listagem, detalhe, cadastro/edição — pasta `prototipo/`)
+Login (./img/login.png)
+Listagem (./img/lista.png)
 
 ## Entidades (banco de dados)
 - **Onibus** (placa, motorista, capacidade)
